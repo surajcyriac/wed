@@ -1,4 +1,9 @@
 export const WEDDING_DATA = {
+  music: {
+    src: '/audio/beanie-piano.mpeg',
+    // Set the timestamp (in seconds) where the song should start playing (e.g. 25 for 0:25, 75 for 1:15)
+    startAtSeconds: 0,
+  },
   couple: {
     groom: {
       name: 'Dr. Shubham',

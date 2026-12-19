@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { Volume2, VolumeX } from "lucide-react";
+import { WEDDING_DATA } from "../data/weddingData";
 
-const AUDIO_SRC = "/audio/beanie-piano.mpeg";
+const AUDIO_SRC = WEDDING_DATA.music.src;
+const START_AT_SECONDS = WEDDING_DATA.music.startAtSeconds || 0;
 const START_VOLUME = 0.2;
 const TARGET_VOLUME = 0.58;
 
@@ -13,6 +15,7 @@ export default function MusicPlayer() {
   const userPausedRef = useRef(false);
   const playingRef = useRef(false);
   const startingRef = useRef(false);
+  const hasSeekedRef = useRef(false);
 
   const clearFade = useCallback(() => {
     if (fadeIntervalRef.current) {
@@ -44,6 +47,21 @@ export default function MusicPlayer() {
     [clearFade]
   );
 
+  const seekToStart = useCallback((audio) => {
+    if (START_AT_SECONDS <= 0) {
+      hasSeekedRef.current = true;
+      return;
+    }
+    if (audio.readyState >= 1) {
+      try {
+        audio.currentTime = START_AT_SECONDS;
+        hasSeekedRef.current = true;
+      } catch {
+        // will retry on loadedmetadata
+      }
+    }
+  }, []);
+
   // Calls audio.play() synchronously inside user gesture; guarded against double-fire
   const startPlayback = useCallback(() => {
     const audio = audioElRef.current;
@@ -53,6 +71,10 @@ export default function MusicPlayer() {
     startingRef.current = true;
     audio.muted = false;
     audio.volume = START_VOLUME;
+
+    if (!hasSeekedRef.current) {
+      seekToStart(audio);
+    }
 
     const playPromise = audio.play();
     if (!playPromise) {
@@ -65,6 +87,7 @@ export default function MusicPlayer() {
 
     return playPromise
       .then(() => {
+        if (!hasSeekedRef.current) seekToStart(audio);
         startingRef.current = false;
         playingRef.current = true;
         setPlaying(true);
@@ -75,7 +98,7 @@ export default function MusicPlayer() {
         startingRef.current = false;
         return false;
       });
-  }, [fadeVolume]);
+  }, [fadeVolume, seekToStart]);
 
   const stopPlayback = useCallback(() => {
     const audio = audioElRef.current;
@@ -96,6 +119,22 @@ export default function MusicPlayer() {
     } else {
       userPausedRef.current = false;
       startPlayback();
+    }
+  };
+
+  // Loop back to START_AT_SECONDS when the song reaches the end
+  const handleEnded = () => {
+    const audio = audioElRef.current;
+    if (!audio || userPausedRef.current) return;
+    audio.currentTime = START_AT_SECONDS;
+    audio.play().catch(() => {});
+  };
+
+  // Ensure initial seek applies as soon as audio metadata is available
+  const handleLoadedMetadata = () => {
+    const audio = audioElRef.current;
+    if (audio && !hasSeekedRef.current) {
+      seekToStart(audio);
     }
   };
 
@@ -179,7 +218,13 @@ export default function MusicPlayer() {
 
   return (
     <>
-      <audio ref={audioElRef} loop preload="auto" playsInline>
+      <audio
+        ref={audioElRef}
+        preload="auto"
+        playsInline
+        onLoadedMetadata={handleLoadedMetadata}
+        onEnded={handleEnded}
+      >
         <source src={AUDIO_SRC} type="audio/mpeg" />
       </audio>
 
