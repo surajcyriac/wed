@@ -133,14 +133,17 @@ export default function RoyalBookOpening({ onOpened }) {
 
               <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-bold text-[#4A0917] leading-snug">
                 {WEDDING_DATA.couple.groom.name}
+                  <p className="mt-2 font-[family-name:var(--font-sans)] font-light text-[9.5px] sm:text-[11px] tracking-wider uppercase text-[#6B1124]/80">
+                {WEDDING_DATA.couple.groom.credentials} ·{" "}
+              </p>
                 <span className="block font-[family-name:var(--font-script)] text-3xl sm:text-4xl font-normal text-[#C9A14A] -my-0.5">
                   &amp;
                 </span>
+                
                 {WEDDING_DATA.couple.bride.name}
               </h2>
 
               <p className="mt-2 font-[family-name:var(--font-sans)] text-[9.5px] sm:text-[11px] tracking-wider uppercase text-[#6B1124]/80">
-                {WEDDING_DATA.couple.groom.credentials} ·{" "}
                 {WEDDING_DATA.couple.bride.credentials}
               </p>
 
