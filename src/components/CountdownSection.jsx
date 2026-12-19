@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { CalendarPlus, Download } from "lucide-react";
+import { CalendarPlus } from "lucide-react";
 import { GoldDivider, PaperFlowerCorner } from "./RoyalOrnaments";
 import { WEDDING_DATA } from "../data/weddingData";
 
@@ -29,30 +29,6 @@ export default function CountdownSection() {
     const id = setInterval(() => setTime(getTimeLeft()), 1000);
     return () => clearInterval(id);
   }, []);
-
-  const downloadIcs = () => {
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Shubham & Sara Wedding//EN",
-      "BEGIN:VEVENT",
-      "DTSTART:20270202T061800Z",
-      "DTEND:20270202T093000Z",
-      "SUMMARY:Shubham & Sara Wedding",
-      "LOCATION:Banquet Hall, Silver Star, Amravati, Maharashtra",
-      "DESCRIPTION:Wedding celebration of Dr. Shubham and Dr. Sara. Shubh Muhurat at 11:48 AM.",
-      "END:VEVENT",
-      "END:VCALENDAR",
-    ].join("\r\n");
-
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "Shubham-and-Sara-Wedding.ics";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
 
   const units = [
     { label: "Days", value: String(time.days) },
@@ -107,8 +83,8 @@ export default function CountdownSection() {
           ))}
         </div>
 
-        {/* Calendar Action Buttons */}
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+        {/* Calendar Action Button */}
+        <div className="mt-9 flex items-center justify-center">
           <a
             href={WEDDING_DATA.wedding.calendarUrl}
             target="_blank"
@@ -118,15 +94,6 @@ export default function CountdownSection() {
             <CalendarPlus className="w-4 h-4" />
             Add to Calendar
           </a>
-
-          <button
-            type="button"
-            onClick={downloadIcs}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#C9A14A] bg-[#FFFDF9]/80 text-[#4A0917] font-[family-name:var(--font-sans)] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#4A0917] hover:text-[#F4E0A3] transition-colors cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5" />
-            Save .ICS
-          </button>
         </div>
       </motion.div>
     </section>
