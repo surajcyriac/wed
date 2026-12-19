@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState, useCallback } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
 const AUDIO_SRC = "/audio/beanie-piano.mpeg";
-const TARGET_VOLUME = 0.55;
+const START_VOLUME = 0.2;
+const TARGET_VOLUME = 0.58;
 
 export default function MusicPlayer() {
   const [playing, setPlaying] = useState(false);
@@ -11,6 +12,7 @@ export default function MusicPlayer() {
   const fadeIntervalRef = useRef(null);
   const userPausedRef = useRef(false);
   const playingRef = useRef(false);
+  const startingRef = useRef(false);
 
   const clearFade = useCallback(() => {
     if (fadeIntervalRef.current) {
@@ -22,7 +24,7 @@ export default function MusicPlayer() {
   const fadeVolume = useCallback(
     (audio, target, durationMs = 700, onDone) => {
       clearFade();
-      const steps = 18;
+      const steps = 16;
       const stepMs = durationMs / steps;
       const startVol = audio.volume;
       const delta = (target - startVol) / steps;
@@ -42,37 +44,46 @@ export default function MusicPlayer() {
     [clearFade]
   );
 
-  // Calls audio.play() synchronously so iOS Safari / Chrome treat it as inside the user gesture
+  // Calls audio.play() synchronously inside user gesture; guarded against double-fire
   const startPlayback = useCallback(() => {
     const audio = audioElRef.current;
     if (!audio) return Promise.resolve(false);
-    if (playingRef.current) return Promise.resolve(true);
+    if (playingRef.current || startingRef.current) return Promise.resolve(true);
 
-    audio.volume = 0;
+    startingRef.current = true;
+    audio.muted = false;
+    audio.volume = START_VOLUME;
+
     const playPromise = audio.play();
     if (!playPromise) {
+      startingRef.current = false;
       playingRef.current = true;
       setPlaying(true);
-      fadeVolume(audio, TARGET_VOLUME, 900);
+      fadeVolume(audio, TARGET_VOLUME, 750);
       return Promise.resolve(true);
     }
 
     return playPromise
       .then(() => {
+        startingRef.current = false;
         playingRef.current = true;
         setPlaying(true);
-        fadeVolume(audio, TARGET_VOLUME, 900);
+        fadeVolume(audio, TARGET_VOLUME, 750);
         return true;
       })
-      .catch(() => false);
+      .catch(() => {
+        startingRef.current = false;
+        return false;
+      });
   }, [fadeVolume]);
 
   const stopPlayback = useCallback(() => {
     const audio = audioElRef.current;
+    startingRef.current = false;
     playingRef.current = false;
     setPlaying(false);
     if (audio && !audio.paused) {
-      fadeVolume(audio, 0, 420, () => {
+      fadeVolume(audio, 0, 380, () => {
         audio.pause();
       });
     }
@@ -131,9 +142,8 @@ export default function MusicPlayer() {
       }
     });
 
-    // Synchronous listener so dispatchEvent inside a click handler unlocks audio immediately
     const handleExplicitStart = () => {
-      if (!userPausedRef.current && !playingRef.current) {
+      if (!userPausedRef.current && !playingRef.current && !startingRef.current) {
         startPlayback().then((ok) => {
           if (ok) {
             unlocked = true;
@@ -169,7 +179,7 @@ export default function MusicPlayer() {
 
   return (
     <>
-      <audio ref={audioElRef} loop preload="auto" playsInline autoPlay>
+      <audio ref={audioElRef} loop preload="auto" playsInline>
         <source src={AUDIO_SRC} type="audio/mpeg" />
       </audio>
 
