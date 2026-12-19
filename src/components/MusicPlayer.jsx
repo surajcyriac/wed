@@ -42,20 +42,29 @@ export default function MusicPlayer() {
     [clearFade]
   );
 
-  const startPlayback = useCallback(async () => {
+  // Calls audio.play() synchronously so iOS Safari / Chrome treat it as inside the user gesture
+  const startPlayback = useCallback(() => {
     const audio = audioElRef.current;
-    if (!audio || playingRef.current) return true;
+    if (!audio) return Promise.resolve(false);
+    if (playingRef.current) return Promise.resolve(true);
 
-    try {
-      audio.volume = 0;
-      await audio.play();
+    audio.volume = 0;
+    const playPromise = audio.play();
+    if (!playPromise) {
       playingRef.current = true;
       setPlaying(true);
       fadeVolume(audio, TARGET_VOLUME, 900);
-      return true;
-    } catch {
-      return false;
+      return Promise.resolve(true);
     }
+
+    return playPromise
+      .then(() => {
+        playingRef.current = true;
+        setPlaying(true);
+        fadeVolume(audio, TARGET_VOLUME, 900);
+        return true;
+      })
+      .catch(() => false);
   }, [fadeVolume]);
 
   const stopPlayback = useCallback(() => {
@@ -79,8 +88,6 @@ export default function MusicPlayer() {
     }
   };
 
-  // Attempt immediate autoplay from the very beginning of the site;
-  // if browser policy requires a user gesture, unlock on the very first interaction anywhere.
   useEffect(() => {
     let unlocked = false;
 
@@ -91,21 +98,26 @@ export default function MusicPlayer() {
       window.removeEventListener("keydown", unlockOnGesture, true);
     };
 
-    const unlockOnGesture = async () => {
+    const unlockOnGesture = () => {
       if (unlocked || userPausedRef.current) return;
-      const ok = await startPlayback();
-      if (ok) {
-        unlocked = true;
-        removeUnlockListeners();
-      }
+      startPlayback().then((ok) => {
+        if (ok) {
+          unlocked = true;
+          removeUnlockListeners();
+        }
+      });
     };
 
-    // 1. Try playing immediately on load
+    // 1. Attempt immediate unmuted autoplay on page load
     startPlayback().then((ok) => {
+      window.__weddingAutoplayResult = ok ? "allowed" : "blocked";
+      window.dispatchEvent(
+        new CustomEvent("wedding-autoplay-checked", { detail: { allowed: ok } })
+      );
+
       if (ok) {
         unlocked = true;
       } else {
-        // 2. Otherwise start on the very first tap/click/key anywhere on the page
         window.addEventListener("pointerdown", unlockOnGesture, {
           capture: true,
           passive: true,
@@ -119,6 +131,7 @@ export default function MusicPlayer() {
       }
     });
 
+    // Synchronous listener so dispatchEvent inside a click handler unlocks audio immediately
     const handleExplicitStart = () => {
       if (!userPausedRef.current && !playingRef.current) {
         startPlayback().then((ok) => {
@@ -131,13 +144,16 @@ export default function MusicPlayer() {
     };
     window.addEventListener("start-wedding-music", handleExplicitStart);
 
-    // Pause cleanly when tab is hidden / phone locked; resume when returning
     const handleVisibility = () => {
       const audio = audioElRef.current;
       if (!audio) return;
       if (document.hidden && playingRef.current) {
         audio.pause();
-      } else if (!document.hidden && playingRef.current && !userPausedRef.current) {
+      } else if (
+        !document.hidden &&
+        playingRef.current &&
+        !userPausedRef.current
+      ) {
         audio.play().catch(() => {});
       }
     };
@@ -153,7 +169,7 @@ export default function MusicPlayer() {
 
   return (
     <>
-      <audio ref={audioElRef} loop preload="auto" playsInline>
+      <audio ref={audioElRef} loop preload="auto" playsInline autoPlay>
         <source src={AUDIO_SRC} type="audio/mpeg" />
       </audio>
 
