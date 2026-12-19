@@ -99,7 +99,7 @@ export default function RoyalBookOpening({ onOpened }) {
           }}
         />
 
-        {/* Interactive 3D Book Body */}
+        {/* Interactive 3D Book Body (rendered at native reading resolution so zoom-in is 1:1 sharp!) */}
         <div
           onClick={handleOpen}
           role="button"
@@ -108,7 +108,7 @@ export default function RoyalBookOpening({ onOpened }) {
             if (e.key === "Enter" || e.key === " ") handleOpen();
           }}
           aria-label="Tap the book to open the wedding invitation"
-          className={`book-body-stage relative w-[256px] h-[372px] sm:w-[324px] sm:h-[466px] cursor-pointer ${stageClass}`}
+          className={`book-body-stage relative w-[320px] h-[465px] sm:w-[400px] sm:h-[575px] cursor-pointer ${stageClass}`}
         >
           {/* Layered Cream Page-Block Depth (clean stacked paper edges on the right, zero 3D poking) */}
           <div
@@ -123,40 +123,40 @@ export default function RoyalBookOpening({ onOpened }) {
           />
 
           {/* RIGHT INSIDE PAGE — Real Invitation Content Visible Inside the Open Book */}
-          <div className="absolute inset-[3px] rounded-l-[3px] rounded-r-[11px] bg-[#FAF3EB] paper-grain flex flex-col items-center justify-center px-4 sm:px-5 py-5 sm:py-6 text-center shadow-[inset_16px_0_26px_rgba(58,7,18,0.16)] border border-[#DFBC68]/60">
-            <div className="w-full h-full rounded-t-[130px] rounded-b-[10px] border-2 border-double border-[#C9A14A]/80 px-3 py-4 sm:py-5 flex flex-col items-center justify-center relative bg-gradient-to-b from-[#FFFDF9] to-[#FBF1E6]">
-              <p className="font-[family-name:var(--font-hindi)] text-[#C9A14A] text-sm sm:text-base tracking-wide">
+          <div className="absolute inset-[3px] rounded-l-[3px] rounded-r-[11px] bg-[#FAF3EB] paper-grain flex flex-col items-center justify-center px-5 sm:px-7 py-6 sm:py-8 text-center shadow-[inset_16px_0_26px_rgba(58,7,18,0.16)] border border-[#DFBC68]/60">
+            <div className="w-full h-full rounded-t-[155px] rounded-b-[10px] border-2 border-double border-[#C9A14A]/80 px-4 py-5 sm:py-7 flex flex-col items-center justify-center relative bg-gradient-to-b from-[#FFFDF9] to-[#FBF1E6]">
+              <p className="font-[family-name:var(--font-hindi)] text-[#C9A14A] text-base sm:text-xl tracking-wide">
                 ॥ शुभ विवाह ॥
               </p>
 
-              <GoldDivider className="my-2 max-w-[120px]" />
+              <GoldDivider className="my-2.5 sm:my-3 max-w-[140px]" />
 
-              <h2 className="font-[family-name:var(--font-display)] text-lg sm:text-2xl font-bold text-[#4A0917] leading-snug">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-bold text-[#4A0917] leading-snug">
                 {WEDDING_DATA.couple.groom.name}
-                <span className="block font-[family-name:var(--font-script)] text-2xl sm:text-3xl font-normal text-[#C9A14A] -my-0.5">
+                <span className="block font-[family-name:var(--font-script)] text-3xl sm:text-4xl font-normal text-[#C9A14A] -my-0.5">
                   &amp;
                 </span>
                 {WEDDING_DATA.couple.bride.name}
               </h2>
 
-              <p className="mt-1.5 font-[family-name:var(--font-sans)] text-[8px] sm:text-[9.5px] tracking-wider uppercase text-[#6B1124]/75">
+              <p className="mt-2 font-[family-name:var(--font-sans)] text-[9.5px] sm:text-[11px] tracking-wider uppercase text-[#6B1124]/80">
                 {WEDDING_DATA.couple.groom.credentials} ·{" "}
                 {WEDDING_DATA.couple.bride.credentials}
               </p>
 
-              <div className="w-14 h-[1px] bg-[#C9A14A]/50 my-2" />
+              <div className="w-16 h-[1px] bg-[#C9A14A]/50 my-2.5 sm:my-3" />
 
-              <p className="text-[10.5px] sm:text-xs text-[#4A0917]/80 leading-snug">
+              <p className="text-xs sm:text-sm text-[#4A0917]/85 leading-snug">
                 {WEDDING_DATA.couple.groom.parentsPrefix}{" "}
                 {WEDDING_DATA.couple.groom.parents}
               </p>
-              <p className="text-[10px] italic text-[#C9A14A] my-0.5">&amp;</p>
-              <p className="text-[10.5px] sm:text-xs text-[#4A0917]/80 leading-snug">
+              <p className="text-xs italic text-[#C9A14A] my-0.5">&amp;</p>
+              <p className="text-xs sm:text-sm text-[#4A0917]/85 leading-snug">
                 {WEDDING_DATA.couple.bride.parentsPrefix}{" "}
                 {WEDDING_DATA.couple.bride.parents}
               </p>
 
-              <p className="mt-2.5 text-[10.5px] sm:text-xs italic text-[#6B1124]/85">
+              <p className="mt-3 sm:mt-4 text-xs sm:text-sm italic text-[#6B1124]/90">
                 request the pleasure of your company at their wedding
               </p>
             </div>
@@ -170,8 +170,8 @@ export default function RoyalBookOpening({ onOpened }) {
               transformStyle: "preserve-3d",
               transition: "transform 2.4s cubic-bezier(0.22, 0.85, 0.3, 1)",
               transform: isOpening
-                ? "translateZ(6px) rotateY(-165deg)"
-                : "translateZ(6px) rotateY(0deg)",
+                ? "translateZ(2px) rotateY(-165deg)"
+                : "translateZ(0px) rotateY(0deg)",
             }}
           >
             {/* INNER LEFT ENDPAPER (Placed first in DOM + rotated 180deg, hidden when closed) */}
@@ -226,31 +226,31 @@ export default function RoyalBookOpening({ onOpened }) {
 
               {/* Top Invocation */}
               <div className="relative z-10 mt-1 pl-3">
-                <p className="font-[family-name:var(--font-hindi)] text-[#F4E0A3] text-sm sm:text-base tracking-wider">
+                <p className="font-[family-name:var(--font-hindi)] text-[#F4E0A3] text-base sm:text-lg tracking-wider">
                   श्री गणेशाय नमः
                 </p>
               </div>
 
               {/* Center Ganesh Medallion & Title */}
               <div className="relative z-10 flex flex-col items-center pl-3">
-                <div className="p-2 rounded-full bg-[#3A0712]/60 border border-[#DFBC68]/45 shadow-[0_0_24px_rgba(223,188,104,0.2)]">
-                  <GaneshEmblem className="w-16 h-16 sm:w-24 sm:h-24" />
+                <div className="p-2.5 rounded-full bg-[#3A0712]/60 border border-[#DFBC68]/45 shadow-[0_0_24px_rgba(223,188,104,0.2)]">
+                  <GaneshEmblem className="w-20 h-20 sm:w-28 sm:h-28" />
                 </div>
 
-                <h1 className="mt-4 sm:mt-5 font-[family-name:var(--font-display)] text-xl sm:text-[28px] font-bold tracking-[0.06em] gold-foil-text">
+                <h1 className="mt-5 sm:mt-6 font-[family-name:var(--font-display)] text-2xl sm:text-[34px] font-bold tracking-[0.06em] gold-foil-text">
                   Shubh Vivaah
                 </h1>
 
-                <GoldDivider className="my-2.5 sm:my-3 max-w-[130px]" />
+                <GoldDivider className="my-3 sm:my-3.5 max-w-[155px]" />
 
-                <p className="font-[family-name:var(--font-serif)] italic text-[#F8E8E6]/90 text-base sm:text-lg tracking-wide">
+                <p className="font-[family-name:var(--font-serif)] italic text-[#F8E8E6]/90 text-lg sm:text-xl tracking-wide">
                   Dr. Shubham &amp; Dr. Sara
                 </p>
               </div>
 
               {/* Bottom Date Foil Stamp */}
               <div className="relative z-10 pl-3">
-                <p className="font-[family-name:var(--font-sans)] text-[9.5px] sm:text-[10px] uppercase tracking-[0.26em] text-[#F4E0A3]/75">
+                <p className="font-[family-name:var(--font-sans)] text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#F4E0A3]/75">
                   2 February 2027 · Amravati
                 </p>
               </div>
