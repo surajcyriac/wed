@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Shubham &amp; Sara – Wedding Invitation</title>
+<meta name="claude:search" content="Royal Indian wedding invitation website for Dr. Shubham and Dr. Sara, 2 February 2027 in Amravati. Guests open a 3D book, pull a scroll to reveal the date, see a live countdown, swipe through festivities and story cards, and get directions. Maroon, gold and blush pink with falling petals.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&amp;family=Tiro+Devanagari+Hindi&amp;display=swap">
+<style>
+:root{--mar:#6e0f1f;--mar2:#4a0a15;--gold:#c9a24b;--gold2:#f0d588;--blush:#f9e1e4;--paper:#fff6ef;--ink:#4a0a15;--bg:#fbeee9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#3a0c16;--ink:#f7e3d6;--bg:#2a070f;--blush:#4b1220}}
+:root[data-theme="dark"]{--paper:#3a0c16;--ink:#f7e3d6;--bg:#2a070f;--blush:#4b1220}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;text-align:center;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--mar)}
+.hi{font-family:'Tiro Devanagari Hindi','Noto Serif Devanagari',serif}
+h2{font-size:2rem;margin:0 0 .3em;color:var(--mar);font-weight:700}
+@media(prefers-color-scheme:dark){h2{color:var(--gold2)}}
+.gold{color:var(--gold)}
+#garland{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:34px;z-index:15;pointer-events:none;background:radial-gradient(circle at 50% 55%,#ffb300 0 9px,#f57c00 10px 13px,transparent 14px) 0 0/34px 34px repeat-x}
+#garland::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gold)}
+section{position:relative;padding:64px 20px 56px;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+section:nth-of-type(even){background:linear-gradient(var(--blush),var(--bg))}
+.flower{position:absolute;width:90px;height:90px;border-radius:50%;opacity:.55;background:radial-gradient(circle,var(--gold) 0 8px,transparent 9px),conic-gradient(#f4b6c2 0 12.5%,#f9d3da 0 25%,#f4b6c2 0 37.5%,#f9d3da 0 50%,#f4b6c2 0 62.5%,#f9d3da 0 75%,#f4b6c2 0 87.5%,#f9d3da 0);-webkit-mask:radial-gradient(circle,#000 60%,transparent 72%);mask:radial-gradient(circle,#000 60%,transparent 72%)}
+.f1{top:36px;left:-34px}.f2{top:36px;right:-34px}.f3{bottom:-30px;left:-34px}.f4{bottom:-30px;right:-34px}
+.petal{position:fixed;top:-20px;width:12px;height:16px;border-radius:70% 0 70% 0;background:#f4a7b5;opacity:.8;z-index:10;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}.reveal.in{opacity:1;transform:none}
+/* book */
+#cover{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle,#f8e0e3,#e9b9c0)}
+#book{width:240px;height:330px;perspective:1000px;cursor:pointer;position:relative}
+.pages{position:absolute;inset:0;background:var(--paper);border-radius:4px 10px 10px 4px;display:flex;align-items:center;justify-content:center;color:var(--mar);font-size:1.5rem;box-shadow:0 14px 30px #0005;padding:20px}
+.lid{position:absolute;inset:0;transform-origin:left;transition:transform 1.6s cubic-bezier(.6,0,.2,1);background:linear-gradient(135deg,var(--mar),var(--mar2));border:3px solid var(--gold);border-radius:4px 10px 10px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold2);backface-visibility:hidden;box-shadow:inset 0 0 0 8px #0000,0 14px 30px #0006}
+.lid .om{width:84px;height:84px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2.6rem;margin-bottom:16px;background:#ffffff14}
+.lid b{font-size:1.9rem;letter-spacing:.08em}
+#book.open .lid{transform:rotateY(-160deg)}
+#cover p{color:var(--mar);font-style:italic;margin:0;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+main{display:none}main.show{display:block}
+/* invite */
+.arch{width:min(340px,100%);padding:48px 22px 30px;border:3px double var(--gold);border-radius:170px 170px 14px 14px;background:var(--paper);box-shadow:0 10px 30px #6e0f1f30}
+.names{font-size:2.5rem;line-height:1.05;color:var(--mar);font-weight:700;margin:8px 0}
+@media(prefers-color-scheme:dark){.names{color:var(--gold2)}}
+.names small{display:block;font-size:1.3rem;color:var(--gold);font-style:italic}
+.q{font-size:.95rem;opacity:.85;margin:4px 0}
+/* scroll */
+#sc{width:min(320px,100%)}
+.rod{height:22px;border-radius:11px;background:linear-gradient(var(--gold2),var(--gold));position:relative;box-shadow:0 4px 8px #0004}
+.paper{background:var(--paper);border:1px solid var(--gold);border-top:0;overflow:hidden;max-height:0;margin:0 12px;color:var(--mar)}
+.paper div{padding:22px 16px}
+.paper b{display:block;font-size:2.1rem}
+@media(prefers-color-scheme:dark){.paper{color:var(--gold2)}}
+.tas{position:absolute;right:20px;top:14px;width:30px;touch-action:none;cursor:grab;display:flex;flex-direction:column;align-items:center}
+.tas i{width:2px;height:70px;background:var(--gold)}
+.tas span{width:26px;height:34px;border-radius:8px 8px 14px 14px;background:linear-gradient(var(--mar),var(--gold));box-shadow:0 3px 6px #0005}
+.hint{font-style:italic;margin-top:14px;opacity:.8}
+/* countdown */
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(340px,100%);margin:18px 0}
+.cd div{background:linear-gradient(var(--mar),var(--mar2));color:var(--gold2);border:1px solid var(--gold);border-radius:12px;padding:12px 0}
+.cd b{display:block;font-size:1.9rem}.cd span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.btn{display:inline-block;background:linear-gradient(var(--gold),#a8812c);color:#2a070f;text-decoration:none;border:0;padding:12px 24px;border-radius:30px;font:700 1rem 'Cormorant Garamond',Georgia,serif;cursor:pointer;margin:6px;box-shadow:0 4px 10px #0003}
+.btn.o{background:none;color:var(--mar);border:1.5px solid var(--gold)}
+@media(prefers-color-scheme:dark){.btn.o{color:var(--gold2)}}
+/* carousel */
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:8px calc(50% - 150px);scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.card{flex:0 0 300px;scroll-snap-align:center;background:var(--paper);border:2px solid var(--gold);border-radius:20px;padding:22px 18px;box-shadow:0 10px 24px #6e0f1f30}
+.card .ic{font-size:3.2rem;height:96px;width:96px;margin:0 auto 8px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center}
+.card h3{font-size:1.7rem;margin:6px 0;color:var(--mar)}
+@media(prefers-color-scheme:dark){.card h3{color:var(--gold2)}}
+.card p{margin:4px 0}
+.sw{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:.95rem}.sw i{width:20px;height:20px;border-radius:50%;border:1px solid var(--gold)}
+.dots{display:flex;gap:7px;margin-top:12px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:.35;transition:.3s}.dots i.on{opacity:1;transform:scale(1.4)}
+.ph{height:150px;border-radius:14px;margin-bottom:10px;background:linear-gradient(135deg,#f4b6c2,var(--gold2));display:flex;align-items:center;justify-content:center;font-size:3rem}
+.rec{width:min(340px,100%);padding:34px 20px;background:linear-gradient(160deg,var(--mar),var(--mar2));color:var(--gold2);border:3px double var(--gold);border-radius:18px;box-shadow:0 12px 30px #0005}
+.rec h2{color:var(--gold2)}
+.map{width:min(340px,100%);height:170px;border-radius:16px;border:2px solid var(--gold);margin:12px 0;background:linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),linear-gradient(0deg,transparent 60%,#fff 60% 64%,transparent 64%),linear-gradient(60deg,transparent 45%,#fff8 45% 48%,transparent 48%),#e9dfc9;position:relative;overflow:hidden}
+.map::after{content:"📍";position:absolute;left:50%;top:34%;font-size:2.4rem;transform:translate(-50%,-50%);animation:bob 1.6s infinite}
+@keyframes bob{50%{top:28%}}
+#mus{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:var(--mar);color:var(--gold2);font-size:1.3rem;cursor:pointer;box-shadow:0 4px 12px #0006}
+footer{padding:30px 20px 80px}
+@media(prefers-reduced-motion:reduce){.petal{display:none}*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div id="garland"></div>
+<div id="cover">
+ <div id="book" role="button" aria-label="Open invitation"><div class="pages">॥ शुभ विवाह ॥</div>
+  <div class="lid"><div class="om hi">ॐ</div><div class="hi" style="font-size:.95rem;margin-bottom:10px">श्री गणेशाय नमः</div><b>Shubh Vivaah</b></div></div>
+ <p>Tap the book to open</p>
+</div>
+<main id="m">
+<section id="inv"><i class="flower f1"></i><i class="flower f2"></i><i class="flower f3"></i><i class="flower f4"></i>
+ <div class="hi gold reveal" style="font-size:1.8rem;margin-bottom:14px">॥ शुभ विवाह ॥</div>
+ <div class="arch reveal">
+  <div class="names">Dr. Shubham<small>&amp;</small>Dr. Sara</div>
+  <div class="q">M.B.B.S., M.S. (Ortho) &nbsp;·&nbsp; B.D.S., M.D.S. (Endodontics)</div>
+  <hr style="border:0;border-top:1px solid var(--gold);margin:16px 30px">
+  <div class="q">Son of Late Mr. Rajendra Chaudhari &amp; Smt. Sushma Rajendra Chaudhari</div>
+  <div class="q gold">and</div>
+  <div class="q">Daughter of Mr. Nitin S. Waghmare &amp; Mrs. Manisha N. Waghmare</div>
+  <p style="font-style:italic;margin:16px 0 0">request the pleasure of your company at their wedding</p>
+ </div>
+</section>
+<section><i class="flower f1"></i><i class="flower f2"></i>
+ <h2>Save the Date</h2><div class="gold" style="font-style:italic;margin-bottom:18px">Pull to Reveal</div>
+ <div id="sc"><div class="rod"><div class="tas" id="tas"><i></i><span></span></div></div>
+  <div class="paper" id="pap"><div><span class="hi gold">शुभ मुहूर्त</span><b>2 February 2027</b>Tuesday · 11:48 AM<br><br>Banquet Hall, Silver Star<br>Amravati</div></div>
+  <div class="rod" style="height:14px"></div></div>
+ <div class="hint">Drag the tassel down ↓</div>
+</section>
+<section><i class="flower f3"></i><i class="flower f4"></i>
+ <h2>Counting Down</h2><div class="cd"><div><b id="d">0</b><span>Days</span></div><div><b id="h">0</b><span>Hours</span></div><div><b id="mi">0</b><span>Mins</span></div><div><b id="s">0</b><span>Secs</span></div></div>
+ <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shubham+%26+Sara+Wedding&amp;dates=20270202T061800Z/20270202T093000Z&amp;location=Silver+Star,+Amravati&amp;details=Wedding+of+Dr.+Shubham+and+Dr.+Sara">Add to Calendar</a>
+</section>
+<section><h2>Wedding Festivities</h2><div style="font-style:italic;margin-bottom:10px">Swipe →</div>
+ <div class="car" id="c1">
+  <div class="card"><div class="ic">🌿</div><h3>Mehendi</h3><p><b>31 January</b> · 6:00 PM</p><p>Our home, Rukhmini Nagar, Amravati</p><div class="sw"><i style="background:#2e7d32"></i>Come as you like</div></div>
+  <div class="card"><div class="ic">🌼</div><h3>Haldi Carnival</h3><p><b>Monday, 1 February</b> · 11:00 AM</p><p>Terrace Lawns, Silver Star, Amravati</p><div class="sw"><i style="background:#ffd600"></i>Wear yellow</div></div>
+  <div class="card"><div class="ic">🎶</div><h3>Sangeet</h3><p><b>Monday, 1 February</b> · 7:30 PM</p><p>Terrace Lawns, Silver Star, Amravati</p><div class="sw"><i style="background:linear-gradient(90deg,#6e0f1f,#c9a24b)"></i>Indo-western</div></div>
+  <div class="card"><div class="ic">🪔</div><h3>Wedding</h3><p><b>Tuesday, 2 February</b> · 11:48 AM</p><p>Banquet Hall, Silver Star, Amravati</p><div class="sw"><i style="background:#c9a24b"></i>Traditional · maroon &amp; gold</div></div>
+ </div><div class="dots" id="dt1"></div>
+</section>
+<section><h2>Our Story</h2><div style="font-style:italic;margin-bottom:10px">Swipe →</div>
+ <div class="car" id="c2">
+  <div class="card"><div class="ph">📷</div><h3>Where it began</h3><p>Your caption goes here</p><p class="gold">Place · Year</p></div>
+  <div class="card"><div class="ph">📷</div><h3>Falling in love</h3><p>Your caption goes here</p><p class="gold">Place · Year</p></div>
+  <div class="card"><div class="ph">📷</div><h3>The proposal</h3><p>Your caption goes here</p><p class="gold">Place · Year</p></div>
+ </div><div class="dots" id="dt2"></div>
+</section>
+<section><div class="rec"><div class="hi" style="font-size:1.3rem">॥ श्री गणेशाय नमः ॥</div><h2>Grand Reception</h2>
+ <p>Dr. Shubham &amp; Dr. Sara</p><p style="font-style:italic">invite you to bless the couple at their reception</p><p><b>Date &amp; time to be announced</b></p><p>Silver Star, Amravati</p></div>
+</section>
+<section><h2>How to Reach</h2><div class="map"></div>
+ <p><b>Silver Star</b><br>Amravati, Maharashtra</p>
+ <div><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Silver+Star+Amravati">Get Directions</a><button class="btn o" id="cp">Copy Address</button></div>
+ <footer class="gold">With love &amp; blessings<br>Chaudhari &amp; Waghmare families</footer>
+</section>
+</main>
+<button id="mus" aria-label="Play music">♪</button>
+<script>
+var $=function(i){return document.getElementById(i)};
+// petals
+for(var i=0;i<14;i++){var p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDuration=9+Math.random()*9+'s';p.style.animationDelay=-Math.random()*12+'s';document.body.appendChild(p)}
+// book
+var bk=$('book');bk.onclick=function(){if(bk.classList.contains('open'))return;bk.classList.add('open');setTimeout(function(){$('m').classList.add('show');obs();setTimeout(function(){$('inv').scrollIntoView({behavior:'smooth'})},200)},1500)};
+function obs(){var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.2});document.querySelectorAll('.reveal').forEach(function(r){o.observe(r)})}
+// scroll pull
+var tas=$('tas'),pap=$('pap'),y0=null,pr=0;
+function setP(v){pr=Math.max(0,Math.min(1,v));pap.style.maxHeight=pr*260+'px';tas.style.transform='translateY('+pr*40+'px)'}
+tas.addEventListener('pointerdown',function(e){y0=e.clientY-pr*120;tas.setPointerCapture(e.pointerId)});
+tas.addEventListener('pointermove',function(e){if(y0!==null)setP((e.clientY-y0)/120)});
+function up(){y0=null;if(pr>.6){var t=setInterval(function(){setP(pr+.04);if(pr>=1)clearInterval(t)},16)}else setP(0)}
+tas.addEventListener('pointerup',up);tas.addEventListener('pointercancel',up);
+// countdown
+var T=new Date('2027-02-02T11:48:00+05:30').getTime();
+function tick(){var s=Math.max(0,Math.floor((T-Date.now())/1000));$('d').textContent=Math.floor(s/86400);$('h').textContent=Math.floor(s%86400/3600);$('mi').textContent=Math.floor(s%3600/60);$('s').textContent=s%60}
+tick();setInterval(tick,1000);
+// dots
+function dots(c,d){var el=$(c),dt=$(d),n=el.children.length;for(var i=0;i<n;i++)dt.appendChild(document.createElement('i'));
+ function u(){var k=Math.round(el.scrollLeft/(el.scrollWidth-el.clientWidth||1)*(n-1));[].forEach.call(dt.children,function(x,j){x.className=j===k?'on':''})}
+ el.addEventListener('scroll',u);u()}
+dots('c1','dt1');dots('c2','dt2');
+// copy
+$('cp').onclick=function(){var t='Silver Star, Amravati, Maharashtra',b=this;function ok(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy Address'},1800)}
+ try{navigator.clipboard.writeText(t).then(ok)}catch(e){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove();ok()}};
+// shehnai-style music
+var ac,on=false,tm,dr,B=293.66,R=[1,9/8,5/4,3/2,5/3,2],M=[0,1,2,3,2,1,0,2,3,4,3,2,1,0,5,4,3,2,1,0];
+function nt(f,d){var o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter(),l=ac.createOscillator(),lg=ac.createGain(),t=ac.currentTime;
+ o.type='sawtooth';o.frequency.value=f;fl.type='bandpass';fl.frequency.value=f*2.5;fl.Q.value=2;l.frequency.value=5.5;lg.gain.value=f*.012;l.connect(lg);lg.connect(o.frequency);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.08);g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);fl.connect(g);g.connect(ac.destination);o.start(t);l.start(t);o.stop(t+d+.1);l.stop(t+d+.1)}
+function seq(i){if(!on)return;nt(B*R[M[i%M.length]],.9);tm=setTimeout(function(){seq(i+1)},i%4===3?1400:800)}
+$('mus').onclick=function(){if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C()}
+ on=!on;this.textContent=on?'❚❚':'♪';if(on){ac.resume();dr=ac.createOscillator();var g=ac.createGain();g.gain.value=.04;dr.frequency.value=B/2;dr.connect(g);g.connect(ac.destination);dr.start();seq(0)}else{clearTimeout(tm);try{dr.stop()}catch(e){}}};
+</script></body></html>

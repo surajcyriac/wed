@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-hindi: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+
+  --color-maroon-950: #24040A;
+  --color-maroon-900: #3A0712;
+  --color-maroon-800: #520B1A;
+  --color-maroon-700: #6B1124;
+  --color-gold-300: #F4E0A3;
+  --color-gold-400: #DFBC68;
+  --color-gold-500: #C9A14A;
+  --color-gold-600: #A37B2C;
+  --color-blush-50: #FDF7F5;
+  --color-blush-100: #F8E8E6;
+  --color-blush-200: #F0D2CE;
+  --color-ivory: #FAF3EB;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #24040A;
+    color: #3A0712;
+    font-family: var(--font-serif);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: #FAF3EB;
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+/* Metallic burnished gold foil text */
+.gold-foil-text {
+  background: linear-gradient(
+    135deg,
+    #9C7423 0%,
+    #DFBC68 28%,
+    #FFF0BC 50%,
+    #C9A14A 74%,
+    #8A621A 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Shimmering gold foil sweep */
+.gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #B0842D 0%,
+    #DFBC68 35%,
+    #FFF4CC 50%,
+    #DFBC68 65%,
+    #9E7221 100%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 5.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+}
+
+/* Subtle luxury cotton paper grain overlay */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(107, 17, 36, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(201, 161, 74, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Royal velvet backdrop with Mughal damask silk motif */
+.velvet-bg {
+  background-color: #2A040C;
+  background-image:
+    radial-gradient(circle at 50% 28%, rgba(168, 32, 62, 0.55) 0%, rgba(74, 9, 23, 0.88) 52%, rgba(28, 3, 8, 0.98) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23DFBC68' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M40 12 C52 24 52 56 40 68 C28 56 28 24 40 12 Z'/%3E%3Cpath d='M12 40 C24 28 56 28 68 40 C56 52 24 52 12 40 Z'/%3E%3Ccircle cx='40' cy='40' r='5'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='80' cy='0' r='4'/%3E%3Ccircle cx='0' cy='80' r='4'/%3E%3Ccircle cx='80' cy='80' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover, 80px 80px;
+}
+
+/* Deep Royal Burgundy Damask Section */
+.bg-royal-damask {
+  background-color: #360611;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 25%, rgba(223, 188, 104, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 90% 70% at 50% 80%, rgba(138, 22, 48, 0.42) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23DFBC68' stroke-opacity='0.12' stroke-width='0.9'%3E%3Cpath d='M48 4 Q72 24 92 48 Q72 72 48 92 Q24 72 4 48 Q24 24 48 4 Z'/%3E%3Cpath d='M48 18 Q62 32 78 48 Q62 64 48 78 Q34 64 18 48 Q34 32 48 18 Z'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3Ccircle cx='48' cy='4' r='2.5' fill='%23DFBC68' fill-opacity='0.14'/%3E%3Ccircle cx='48' cy='92' r='2.5' fill='%23DFBC68' fill-opacity='0.14'/%3E%3Ccircle cx='4' cy='48' r='2.5' fill='%23DFBC68' fill-opacity='0.14'/%3E%3Ccircle cx='92' cy='48' r='2.5' fill='%23DFBC68' fill-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #32050F 0%, #4C0A19 50%, #32050F 100%);
+  background-size: cover, cover, 96px 96px, cover;
+}
+
+/* Luminous Rose-Blush & Gold Jaali Silk Section */
+.bg-blush-jaali {
+  background-color: #F4DDD8;
+  background-image:
+    radial-gradient(ellipse 75% 50% at 50% 18%, rgba(255, 245, 225, 0.85) 0%, transparent 70%),
+    radial-gradient(circle at 12% 85%, rgba(214, 134, 150, 0.28) 0%, transparent 52%),
+    radial-gradient(circle at 88% 78%, rgba(201, 161, 74, 0.22) 0%, transparent 52%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23B88933' stroke-opacity='0.17' stroke-width='0.85'%3E%3Cpath d='M36 0 L72 36 L36 72 L0 36 Z'/%3E%3Cpath d='M36 10 Q48 24 36 36 Q24 24 36 10 Z'/%3E%3Cpath d='M36 36 Q48 48 36 62 Q24 48 36 36 Z'/%3E%3Cpath d='M10 36 Q24 24 36 36 Q24 48 10 36 Z'/%3E%3Cpath d='M36 36 Q48 24 62 36 Q48 48 36 36 Z'/%3E%3Ccircle cx='36' cy='36' r='3' fill='%23B88933' fill-opacity='0.15'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(165deg, #FBECE8 0%, #F3D5D2 48%, #EBC7C5 100%);
+  background-size: cover, cover, cover, 72px 72px, cover;
+}
+
+/* Warm Champagne Gold & Sunset Rose Silk Section */
+.bg-champagne-silk {
+  background-color: #F5E6D6;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 35%, rgba(255, 249, 236, 0.88) 0%, transparent 68%),
+    radial-gradient(circle at 15% 20%, rgba(201, 161, 74, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 85% 85%, rgba(168, 52, 78, 0.16) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%239A7428' stroke-opacity='0.14' stroke-width='0.85'%3E%3Cpath d='M0 42 Q21 16 42 42 Q63 68 84 42'/%3E%3Cpath d='M0 42 Q21 68 42 42 Q63 16 84 42'/%3E%3Ccircle cx='42' cy='42' r='16' stroke-dasharray='2 4'/%3E%3Ccircle cx='42' cy='42' r='3.5'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #F8E9DF 0%, #F1D9CE 52%, #EED0C8 100%);
+  background-size: cover, cover, cover, 84px 84px, cover;
+}
+
+/* Mughal scalloped arch shadow & frame */
+.royal-card-shadow {
+  box-shadow:
+    0 24px 60px -16px rgba(58, 7, 18, 0.22),
+    0 8px 24px -8px rgba(163, 123, 44, 0.18),
+    inset 0 0 0 1px rgba(201, 161, 74, 0.35);
+}
+
+/* Gentle swaying animation for marigold toran */
+@keyframes toranSway {
+  0%, 100% { transform: rotate(-0.8deg); }
+  50% { transform: rotate(0.8deg); }
+}
+
+.animate-toran {
+  transform-origin: top center;
+  animation: toranSway 5.5s ease-in-out infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 90s linear infinite;
+}
+
+@keyframes eqBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar-1 { animation: eqBar 0.8s ease-in-out infinite; }
+.eq-bar-2 { animation: eqBar 0.6s ease-in-out 0.15s infinite; }
+.eq-bar-3 { animation: eqBar 0.9s ease-in-out 0.3s infinite; }
+
+/* Silky-smooth GPU-accelerated infinite continuous marquee for Our Story */
+@keyframes storyMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.story-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: storyMarquee 28s linear infinite;
+}
+
+@media (min-width: 640px) {
+  .story-marquee-track {
+    animation-duration: 36s;
+  }
+}
+
+.story-marquee-wrapper:hover .story-marquee-track,
+.story-marquee-wrapper.is-paused .story-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars for luxury swipeable carousels */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Realistic 3D Hardcover Book */
+.book-perspective {
+  perspective: 1800px;
+  perspective-origin: 50% 48%;
+}
+
+.book-body-stage {
+  transform-style: preserve-3d;
+  transition: transform 2.4s cubic-bezier(0.22, 0.85, 0.3, 1), opacity 0.95s ease;
+  transform: scale(1) translateX(0%);
+}
+
+.book-body-stage.is-opening {
+  transform: scale(0.66) translateX(50%);
+}
+
+@media (min-width: 640px) {
+  .book-body-stage.is-opening {
+    transform: scale(0.92) translateX(50%);
+  }
+}
+
+.book-body-stage.is-zooming {
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s ease;
+  transform: scale(1.85) translateX(0%);
+  opacity: 0;
+}
+
+.book-preserve {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Stacked cream paper edge lines on book right edge */
+.book-page-edges {
+  background: repeating-linear-gradient(
+    90deg,
+    #F5EAD8 0px,
+    #E6D5BC 1px,
+    #FBF4E8 2px,
+    #DFC9A8 3px
+  );
+}
+
+/* Marbled gold & maroon endpaper inside front cover */
+.endpaper-pattern {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(223, 188, 104, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(223, 188, 104, 0.14) 0%, transparent 50%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(201, 161, 74, 0.05) 0px,
+      rgba(201, 161, 74, 0.05) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    linear-gradient(155deg, #4A0917 0%, #2D040C 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-toran,
+  .animate-slow-spin,
+  .gold-shimmer,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3 {
+    animation: none !important;
+  }
+}
