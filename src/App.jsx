@@ -1,4 +1,4 @@
-import React, { useState, lazy, Suspense } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import WelcomeIntro from "./components/WelcomeIntro";
 import RoyalBookOpening from "./components/RoyalBookOpening";
@@ -21,6 +21,29 @@ const ReceptionVenueSection = lazy(
 
 export default function App() {
   const [stage, setStage] = useState("intro");
+
+  // Prefetch lazy section chunks gently while the book is on screen so transitioning has zero CPU/audio hiccup
+  useEffect(() => {
+    if (stage !== "book") return;
+    const prefetch = () => {
+      import("./components/RoyalScrollReveal");
+      import("./components/CountdownSection");
+      import("./components/FestivitiesCarousel");
+      import("./components/StoryCarousel");
+      import("./components/ReceptionVenueSection");
+    };
+    const id =
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(prefetch)
+        : setTimeout(prefetch, 600);
+    return () => {
+      if (typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(id);
+      } else {
+        clearTimeout(id);
+      }
+    };
+  }, [stage]);
 
   const handleReplayBook = () => {
     window.scrollTo({ top: 0, behavior: "instant" });
