@@ -59,7 +59,7 @@ export default function InvitationHero() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex flex-col items-center w-full max-w-[420px]"
+        className="relative z-10 flex flex-col items-center w-full max-w-[470px]"
       >
         <p className="font-[family-name:var(--font-hindi)] text-[#A37B2C] text-2xl sm:text-3xl tracking-wider mb-5 drop-shadow-[0_2px_10px_rgba(255,244,204,0.8)]">
           ॥ शुभ विवाह ॥

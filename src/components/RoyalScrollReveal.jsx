@@ -142,7 +142,7 @@ export default function RoyalScrollReveal() {
 
                   <GoldDivider className="my-4 max-w-[140px]" />
 
-                  <p className="font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.28em] text-[#6B1124]/75">
+                  <p className="font-[family-name:var(--font-sans)] text-[12px] font-bold uppercase tracking-[0.28em] text-[#6B1124]/75">
                     {WEDDING_DATA.wedding.day}
                   </p>
 
@@ -162,11 +162,11 @@ export default function RoyalScrollReveal() {
                   <p className="font-[family-name:var(--font-serif)] text-2xl font-semibold text-[#4A0917]">
                     {WEDDING_DATA.wedding.venueShort}
                   </p>
-                  <p className="mt-0.5 font-[family-name:var(--font-serif)] text-xl text-[#6B1124]/80">
+                  <p className="mt-0.5 font-semibold font-[family-name:var(--font-serif)] text-2xl text-[#6B1124]/80">
                     {WEDDING_DATA.wedding.city}
                   </p>
 
-                  <div className="mt-5 inline-flex items-center gap-1.5 text-[10px] font-[family-name:var(--font-sans)] uppercase tracking-[0.22em] text-[#A37B2C]">
+                  <div className="mt-5 inline-flex items-center gap-1.5 text-[12px] font-[family-name:var(--font-sans)] uppercase tracking-[0.22em] text-[#A37B2C]">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Auspicious Wedding Muhurat</span>
                   </div>
