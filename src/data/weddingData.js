@@ -125,7 +125,12 @@ export const WEDDING_DATA = {
     title: 'Grand Reception',
     invocation: '॥ श्री गणेशाय नमः ॥',
     inviteLine: 'invite you to bless the couple at their reception',
-    dateNote: 'Date & time to be announced',
-    venue: 'Silver Star, Amravati',
+    dateNote: 'Thursday, 4 February 2027 · 7:00 PM',
+    venueName: 'Kanyadan Lawn & Banquet Hall',
+    venueLine2: 'Dindori Road, Mhasrul Gaon',
+    city: 'Nashik, Maharashtra',
+    fullAddress: 'Kanyadan Lawn & Banquet Hall, Dindori Road, Mhasrul Gaon, Nashik, Maharashtra',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Kanyadan+Lawn+%26+Banquet+Hall+Dindori+Road+Mhasrul+Gaon+Nashik',
   },
 }
