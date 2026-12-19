@@ -4,7 +4,8 @@ import { GaneshEmblem, MandalaWatermark, GoldDivider } from "./RoyalOrnaments";
 import { WEDDING_DATA } from "../data/weddingData";
 
 export default function RoyalBookOpening({ onOpened }) {
-  const [phase, setPhase] = useState("closed"); // 'closed' | 'opening' | 'zooming'
+  // 'closed' -> 'opening' (2.4s swing) -> 'reading' (zoom in & hold 3s) -> 'fading' (0.75s dissolve)
+  const [phase, setPhase] = useState("closed");
   const timersRef = useRef([]);
 
   useEffect(() => {
@@ -18,19 +19,34 @@ export default function RoyalBookOpening({ onOpened }) {
     setPhase("opening");
     window.dispatchEvent(new Event("start-wedding-music"));
 
+    // 1. After the 2.4s cover swing finishes, zoom into the open invitation page for reading
     const t1 = setTimeout(() => {
-      setPhase("zooming");
-    }, 3800);
+      setPhase("reading");
+    }, 2400);
 
+    // 2. Hold zoomed-in & fully readable for 3 seconds (plus 1.1s zoom-in = 3.5s from t1 -> 5900ms), then dissolve
     const t2 = setTimeout(() => {
-      onOpened();
-    }, 4000);
+      setPhase("fading");
+    }, 5900);
 
-    timersRef.current = [t1, t2];
+    // 3. Hand off to the scrollable invitation once the dissolve completes
+    const t3 = setTimeout(() => {
+      onOpened();
+    }, 6650);
+
+    timersRef.current = [t1, t2, t3];
   };
 
-  const isOpening = phase === "opening" || phase === "zooming";
-  const isZooming = phase === "zooming";
+  const isOpening = phase !== "closed";
+  const isFading = phase === "fading";
+  const stageClass =
+    phase === "fading"
+      ? "is-fading"
+      : phase === "reading"
+        ? "is-reading"
+        : phase === "opening"
+          ? "is-opening"
+          : "";
 
   return (
     <motion.div
@@ -76,7 +92,7 @@ export default function RoyalBookOpening({ onOpened }) {
         <div
           className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[240px] sm:w-[310px] h-10 rounded-full bg-[#120104] blur-2xl pointer-events-none transition-all duration-1000"
           style={{
-            opacity: isZooming ? 0 : 0.55,
+            opacity: isFading ? 0 : 0.55,
             transform: isOpening
               ? "translateX(-50%) scaleX(1.45)"
               : "translateX(-50%) scaleX(1)",
@@ -92,9 +108,7 @@ export default function RoyalBookOpening({ onOpened }) {
             if (e.key === "Enter" || e.key === " ") handleOpen();
           }}
           aria-label="Tap the book to open the wedding invitation"
-          className={`book-body-stage relative w-[256px] h-[372px] sm:w-[324px] sm:h-[466px] cursor-pointer ${
-            isZooming ? "is-zooming" : isOpening ? "is-opening" : ""
-          }`}
+          className={`book-body-stage relative w-[256px] h-[372px] sm:w-[324px] sm:h-[466px] cursor-pointer ${stageClass}`}
         >
           {/* Layered Cream Page-Block Depth (clean stacked paper edges on the right, zero 3D poking) */}
           <div
