@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Heart } from "lucide-react";
 import { GoldDivider } from "./RoyalOrnaments";
 import { WEDDING_DATA } from "../data/weddingData";
+import { assetUrl } from "../utils/assetPath";
 
 function StoryCard({ item }) {
   return (
@@ -11,7 +12,7 @@ function StoryCard({ item }) {
       <div className="relative aspect-[2/3] w-full rounded-[16px] overflow-hidden border border-[#C9A14A]/45 bg-gradient-to-br from-[#F7E0E3] via-[#F5E6D3] to-[#EBD1B5] flex flex-col items-center justify-center">
         {item.image ? (
           <img
-            src={item.image}
+            src={assetUrl(item.image)}
             alt={item.title}
             className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
             style={{ objectPosition: item.objectPosition || "50% 25%" }}
@@ -77,7 +78,7 @@ export default function StoryCarousel() {
           className="absolute -inset-y-20 inset-x-0"
         >
           <img
-            src="/image/our-story-bg.jpg"
+            src={assetUrl("/image/our-story-bg.jpg")}
             alt=""
             className="w-full h-full object-cover object-center blur-[2.5px] scale-105 brightness-[1.03] saturate-[1.04]"
             loading="lazy"

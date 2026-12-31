@@ -1,6 +1,7 @@
 import { WEDDING_DATA } from "../data/weddingData";
+import { assetUrl } from "./assetPath";
 
-const AUDIO_SRC = WEDDING_DATA.music.src;
+const AUDIO_SRC = assetUrl(WEDDING_DATA.music.src);
 const START_AT_SECONDS = WEDDING_DATA.music.startAtSeconds || 0;
 const START_VOLUME = 0.2;
 const TARGET_VOLUME = 0.58;

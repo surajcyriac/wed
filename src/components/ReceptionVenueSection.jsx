@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { GaneshEmblem, GoldDivider } from "./RoyalOrnaments";
 import { WEDDING_DATA } from "../data/weddingData";
+import { assetUrl } from "../utils/assetPath";
 
 function VenueCard({ venue, copied, onCopy }) {
   return (
@@ -206,7 +207,7 @@ export default function ReceptionVenueSection({ onReplayBook }) {
           className="absolute -inset-y-20 inset-x-0"
         >
           <img
-            src="/image/royal-palace-bg.jpg"
+            src={assetUrl("/image/royal-palace-bg.jpg")}
             alt=""
             className="w-full h-full object-cover object-center blur-[2.5px] scale-105 brightness-[0.75] saturate-[1.08]"
             loading="lazy"
